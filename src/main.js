@@ -60,7 +60,7 @@ function renderContent() {
   $('#meals').innerHTML = MEALS.map(item).join('');
 
   $('#faq').innerHTML = FAQS.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
-  $('#credits').innerHTML = CREDITS.map(([what, who, where]) => `<li>${what}: ${who}, ${where}</li>`).join('');
+  $('#credits-list').innerHTML = CREDITS.map(([what, who, where]) => `<li><span>${what}</span><span>${who}, ${where}</span></li>`).join('');
   $('#f-spot').innerHTML = SPOTS.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
 }
 
@@ -110,6 +110,9 @@ function initHero() {
   Promise.all([document.fonts.ready, videoReady]).then(() => {
     if (window.scrollY > window.innerHeight * 0.5) { intro.progress(1); st.a = 0; draw(); } else intro.play();
   });
+
+  // anyone who scrolls on before the door has finished opening gets the finished door, nav and all
+  ScrollTrigger.create({ trigger: '.hero', start: () => `top+=${window.innerHeight * 0.5} top`, once: true, onEnter: () => intro.progress(1) });
 
   // Scrolling pulls the flaps right away, as if you step out through the door.
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 0.5 } })
@@ -344,8 +347,12 @@ function initReveals() {
     gsap.to(`${sel} .ico path`, { strokeDashoffset: 0, duration: 1.3, stagger: 0.045, ease: 'power2.inOut', scrollTrigger: { trigger: sel, start: 'top 82%', once: true } });
   });
 
-  gsap.fromTo('.foot__ridge path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.6, ease: 'power2.inOut', scrollTrigger: { trigger: '.foot', start: 'top 72%', once: true } });
-  gsap.from('.foot__word', { yPercent: 28, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.foot', start: 'top 78%', once: true } });
+  // the name comes up behind the near ridge as the last of the page scrolls in
+  gsap.timeline({ scrollTrigger: { trigger: '.foot__scene', start: 'top bottom', endTrigger: '.foot', end: 'bottom bottom', scrub: 0.6 } })
+    .fromTo('.foot__word', { yPercent: 26 }, { yPercent: 0, ease: 'none' }, 0)
+    .fromTo('.foot__glow', { opacity: 0.35, yPercent: 14 }, { opacity: 1, yPercent: 0, ease: 'none' }, 0)
+    .fromTo('.foot__ridges--far .far', { yPercent: 7 }, { yPercent: 0, ease: 'none' }, 0)
+    .fromTo('.foot__ridges--far .mid', { yPercent: 3.5 }, { yPercent: 0, ease: 'none' }, 0);
 }
 
 function initFilms() {
@@ -355,6 +362,16 @@ function initFilms() {
       .fromTo(film, { scale: 1.16 }, { scale: 1, duration: 1, ease: 'none' }, 0)
       .to(copy, { yPercent: -22, opacity: 0, duration: 0.2, ease: 'power1.in' }, 0.8);
   });
+}
+
+/* ------------------------------------------------------------------ credits */
+function initCredits() {
+  const sheet = $('#credits');
+  const open = () => { if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', ''); if (lenis) lenis.stop(); };
+  $('#credits-open').addEventListener('click', open);
+  $('#credits-close').addEventListener('click', () => sheet.close());
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });   // a click on the dimmed page
+  sheet.addEventListener('close', () => { if (lenis) lenis.start(); });
 }
 
 /* ------------------------------------------------------------------ booking */
@@ -419,6 +436,7 @@ function boot() {
   initReveals();
   initFilms();
   initBooking();
+  initCredits();
   initThemes();
   const tick = initClock();
 
