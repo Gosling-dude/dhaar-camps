@@ -54,22 +54,31 @@
         </div>
         <div class="hero__scrim"></div>
 
-        <svg class="flaps" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <canvas class="flaps" aria-hidden="true"></canvas>
+        <svg class="zip" viewBox="-30 -30 60 120" aria-hidden="true">
           <defs>
-            <linearGradient id="clothL" x1="1" y1="0.75" x2="0" y2="0">
-              <stop offset="0" stop-color="#F3BC55"/><stop offset=".38" stop-color="#C88A2B"/><stop offset="1" stop-color="#4E300B"/>
+            <linearGradient id="zipMetal" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#7B898F"/><stop offset=".3" stop-color="#F6F9F8"/><stop offset=".62" stop-color="#BCC8CC"/><stop offset="1" stop-color="#606E75"/>
             </linearGradient>
-            <linearGradient id="clothR" x1="0" y1="0.75" x2="1" y2="0">
-              <stop offset="0" stop-color="#F3BC55"/><stop offset=".38" stop-color="#C88A2B"/><stop offset="1" stop-color="#4E300B"/>
+            <linearGradient id="zipBridge" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5E6C73"/><stop offset=".45" stop-color="#E4EBEC"/><stop offset="1" stop-color="#56646B"/>
+            </linearGradient>
+            <linearGradient id="zipGrip" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#A32B39"/><stop offset=".4" stop-color="#DA5463"/><stop offset="1" stop-color="#8E2431"/>
             </linearGradient>
           </defs>
-          <path class="flap" id="flapL" fill="url(#clothL)"/>
-          <path class="flap" id="flapR" fill="url(#clothR)"/>
-          <path class="hem" id="hemL"/><path class="hem" id="hemR"/>
-          <path class="zip" id="zipL"/><path class="zip" id="zipR"/>
+          <path class="zip__body" d="M-7.5-15Q-7.5-19-3.5-19H3.5Q7.5-19 7.5-15V-5C7.5 0 13.5 3 13.5 10V14.5Q13.5 19 9 19H6.5L0 11.5-6.5 19H-9Q-13.5 19-13.5 14.5V10C-13.5 3-7.5 0-7.5-5Z"/>
+          <path class="zip__bevel" d="M-5.2-14.5Q-5.2-16.6-3.2-16.6H3.2Q5.2-16.6 5.2-14.5V-4.4C5.2 1 11.2 4 11.2 10.4"/>
+          <g class="zip__pull">
+            <path class="zip__ring" d="M0 0.5a3.9 5 0 1 0 .01 0Z"/>
+            <path class="zip__cord" d="M-2.3 8.5C-5.6 17-4.9 26-3.7 33.5M2.3 8.5C5.6 17 4.9 26 3.7 33.5"/>
+            <rect class="zip__grip" x="-6.5" y="31" width="13" height="27" rx="5"/>
+            <path class="zip__ridge" d="M-3.6 40.5H3.6M-3.6 45.5H3.6M-3.6 50.5H3.6"/>
+          </g>
+          <rect class="zip__bridge" x="-3.4" y="-13" width="6.8" height="15.5" rx="3.4"/>
         </svg>
 
-        <p class="hero__morning" aria-hidden="true"><span class="gm gm--l">Good</span><span class="gm gm--r">morning.</span></p>
+        <p class="hero__morning" aria-hidden="true"><span class="gm gm--l"><i>Good</i></span><span class="gm gm--r"><i>morning.</i></span></p>
 
         <div class="hero__fore">
           <div class="hero__copy">

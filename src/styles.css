@@ -141,12 +141,22 @@ html[data-over="film"] .nav::before { opacity: 0; }
 @media (max-width: 699px) { .hero__video { object-position: 76% 50%; } }
 .hero__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 26, .3) 0%, rgba(8, 14, 26, 0) 26%, rgba(8, 14, 26, .08) 50%, rgba(8, 14, 26, .82) 100%); }
 
-.flaps { position: absolute; left: -1px; top: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; transform-origin: 50% 0; will-change: transform; }
-.hem { fill: none; stroke: rgba(46, 26, 3, .55); stroke-width: 12px; vector-effect: non-scaling-stroke; }
-.zip { fill: none; stroke: #FFE9B8; stroke-opacity: .85; stroke-width: 3px; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
+.flaps { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+/* the zip slider and its cord pull; door.js moves it along the seam */
+.zip { position: absolute; left: 0; top: 0; width: 60px; height: 120px; max-width: none; overflow: visible; transform-origin: 30px 30px; pointer-events: none; will-change: transform; filter: drop-shadow(0 2px 3px rgba(20, 10, 0, .45)); }
+.zip__body { fill: url(#zipMetal); stroke: rgba(18, 22, 26, .6); stroke-width: .8; stroke-linejoin: round; }
+.zip__bevel { fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: .8; stroke-linecap: round; }
+.zip__bridge { fill: url(#zipBridge); stroke: rgba(18, 22, 26, .55); stroke-width: .7; }
+.zip__ring { fill: none; stroke: #C9D3D6; stroke-width: 1.7; }
+.zip__cord { fill: none; stroke: var(--buransh); stroke-width: 2.7; stroke-linecap: round; }
+.zip__grip { fill: url(#zipGrip); stroke: rgba(70, 12, 22, .7); stroke-width: .7; }
+.zip__ridge { fill: none; stroke: rgba(70, 12, 22, .5); stroke-width: 1.2; stroke-linecap: round; }
 
 .hero__morning { position: absolute; left: 0; right: 0; top: 43%; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.1em; font: italic 400 var(--step-3)/1 var(--font-display); letter-spacing: -.02em; color: #3A2407; pointer-events: none; }
 .gm--l { text-align: right; }
+.gm i { display: inline-block; font-style: inherit; will-change: transform; }
+.gm--l i { transform-origin: 100% 50%; }
+.gm--r i { transform-origin: 0 50%; }
 .ridge { position: absolute; left: 0; bottom: -1px; z-index: 2; width: 100%; max-width: none; height: clamp(2.75rem, 8.5vw, 8rem); fill: var(--bg); pointer-events: none; }
 html.js .hero__morning { opacity: 0; }
 

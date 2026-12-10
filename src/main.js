@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import { BRAND, PRICING, SPOTS, SEASONS, STEPS, KIT, MEALS, FAQS, CREDITS } from './data.js';
 import { createAmbient } from './ambient.js';
 import { createMap } from './map.js';
+import { createDoor } from './door.js';
 import { icon } from './icons.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -65,60 +66,14 @@ function renderContent() {
 
 /* --------------------------------------------------------------------- hero */
 function initHero() {
-  const st = { s: reduce ? 1 : 0, u: 0, k: 1 };
-  const flaps = $('.flaps');
-  const el = { fl: $('#flapL'), fr: $('#flapR'), hl: $('#hemL'), hr: $('#hemR'), zl: $('#zipL'), zr: $('#zipR') };
-  const n = (v) => v.toFixed(2);
-
-  // The inner edge of the left door flap is one cubic curve from the top centre.
-  // s: 0 closed, 1 tied back.  u: 0 tied back, 1 pulled right out of frame.
-  function edge(s, u) {
-    let p1, p2, p3;
-    if (s <= 0.5) {
-      const t = s / 0.5;
-      p1 = [50, lerp(32, 24, t)]; p2 = [lerp(50, 34, t), lerp(68, 62, t)]; p3 = [lerp(50, -2, t), 102];
-    } else {
-      const t = (s - 0.5) / 0.5;
-      p1 = [50, lerp(24, 14, t)]; p2 = [lerp(34, 31, t), lerp(62, 31, t)]; p3 = [-2, lerp(102, 35, t)];
-    }
-    if (u > 0) {
-      p1 = [lerp(p1[0], 36, u), lerp(p1[1], -2, u)];
-      p2 = [lerp(p2[0], 12, u), lerp(p2[1], -2, u)];
-      p3 = [-2, lerp(p3[1], -2, u)];
-    }
-    return [p1, p2, p3, s <= 0.5 && u === 0];
-  }
-  function draw() {
-    const [p1, p2, p3, onFloor] = edge(st.s, st.u);
-    const close = onFloor ? 102 : p3[1];
-    const L = `C${n(p1[0])},${n(p1[1])} ${n(p2[0])},${n(p2[1])} ${n(p3[0])},${n(p3[1])}`;
-    const R = `C${n(100 - p1[0])},${n(p1[1])} ${n(100 - p2[0])},${n(p2[1])} ${n(100 - p3[0])},${n(p3[1])}`;
-    el.fl.setAttribute('d', `M-2,-2 L50,-2 ${L} L-2,${n(close)} Z`);
-    el.fr.setAttribute('d', `M102,-2 L50,-2 ${R} L102,${n(close)} Z`);
-    el.hl.setAttribute('d', `M50,-2 ${L}`); el.zl.setAttribute('d', `M50,-2 ${L}`);
-    el.hr.setAttribute('d', `M50,-2 ${R}`); el.zr.setAttribute('d', `M50,-2 ${R}`);
-    flaps.style.transform = st.k === 1 ? '' : `scale(${st.k.toFixed(4)})`;
-  }
-  draw();
+  const door = createDoor({ canvas: $('.flaps'), slider: $('.zip'), words: $$('.gm i'), nav: $('#nav') });
+  const st = door.st;
+  if (reduce) { st.z = 1; st.s = 1; }
+  door.draw();
+  const draw = door.draw;
 
   // Snow belongs outside the tent, so the weather canvas is clipped to the door opening.
-  if (ambient) {
-    ambient.setClip((ctx, w, h) => {
-      if (st.u >= 1 || window.scrollY > $('.hero').offsetHeight) return false;
-      const [p1, p2, p3, onFloor] = edge(st.s, st.u);
-      const X = (x) => (50 + (x - 50) * st.k) * w / 100, Y = (y) => y * st.k * h / 100;
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(X(50), Y(-2));
-      ctx.bezierCurveTo(X(p1[0]), Y(p1[1]), X(p2[0]), Y(p2[1]), X(p3[0]), Y(p3[1]));
-      if (!onFloor) { ctx.lineTo(-20, h + 20); ctx.lineTo(w + 20, h + 20); }
-      ctx.lineTo(X(100 - p3[0]), Y(p3[1]));
-      ctx.bezierCurveTo(X(100 - p2[0]), Y(p2[1]), X(100 - p1[0]), Y(p1[1]), X(50), Y(-2));
-      ctx.closePath();
-      ctx.clip();
-      return true;
-    });
-  }
+  if (ambient) ambient.setClip((ctx, w, h) => (window.scrollY > $('.hero').offsetHeight ? false : door.clip(ctx, w, h)));
 
   const video = $('.hero__video');
   if (reduce) return;
@@ -130,19 +85,21 @@ function initHero() {
   gsap.set('.hero__media', { scale: 1.22 });
   gsap.set('.gm', { opacity: 0, y: 14 });
 
+  // Someone takes hold of the pull, runs the zip up the door, and lets go. The flaps follow the slider.
   const intro = gsap.timeline({ paused: true });
   intro
     .to('.hero__morning', { opacity: 1, duration: 0.01 })
-    .to('.gm', { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' })
-    .addLabel('open', '+=0.45')
-    .to(st, { s: 1, duration: 2.3, ease: 'expo.inOut', onUpdate: draw }, 'open')
-    // each word rides away on its own flap
-    .to('.gm--l', { x: () => -window.innerWidth * 0.5, opacity: 0, duration: 2.3, ease: 'expo.inOut' }, 'open')
-    .to('.gm--r', { x: () => window.innerWidth * 0.5, opacity: 0, duration: 2.3, ease: 'expo.inOut' }, 'open')
+    .to('.gm', { opacity: 1, y: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out' })
+    .addLabel('grab', '+=0.12')
+    .to(st, { a: 174, duration: 0.3, ease: 'power2.out', onUpdate: draw }, 'grab')
+    .addLabel('open', 'grab+=0.26')
+    .to(st, { z: 1, duration: 1.45, ease: 'power2.inOut', onUpdate: draw }, 'open')
+    .to(st, { s: 1, duration: 2.1, ease: 'power4.inOut', onUpdate: draw }, 'open+=0.1')
+    .call(() => door.release(gsap.ticker), null, 'open+=1.33')
     .to('.hero__media', { scale: 1, duration: 2.6, ease: 'expo.out' }, 'open+=0.5')
-    .to('.hero .line__in', { yPercent: 0, duration: 1.3, stagger: 0.11, ease: 'expo.out' }, 'open+=1.05')
-    .to(['.hero__lede', '.hero__cta', '.hero__meta', '.hero__hint p'], { autoAlpha: 1, y: 0, duration: 1, stagger: 0.09, ease: 'power3.out' }, 'open+=1.5')
-    .to('.nav', { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 'open+=1.0');
+    .to('.hero .line__in', { yPercent: 0, duration: 1.3, stagger: 0.11, ease: 'expo.out' }, 'open+=1.5')
+    .to(['.hero__lede', '.hero__cta', '.hero__meta', '.hero__hint p'], { autoAlpha: 1, y: 0, duration: 1, stagger: 0.09, ease: 'power3.out' }, 'open+=1.95')
+    .to('.nav', { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 'open+=1.4');
 
   const videoReady = new Promise((res) => {
     if (video.readyState >= 2) return res();
@@ -150,7 +107,9 @@ function initHero() {
     setTimeout(res, 2200);
   });
   // arriving part-way down the page (a reload, or a link to a section): skip straight to the opened door
-  Promise.all([document.fonts.ready, videoReady]).then(() => { if (window.scrollY > window.innerHeight * 0.5) intro.progress(1); else intro.play(); });
+  Promise.all([document.fonts.ready, videoReady]).then(() => {
+    if (window.scrollY > window.innerHeight * 0.5) { intro.progress(1); st.a = 0; draw(); } else intro.play();
+  });
 
   // Scrolling pulls the flaps right away, as if you step out through the door.
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 0.5 } })
