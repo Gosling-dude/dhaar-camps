@@ -218,7 +218,10 @@ export function createDoor({ canvas, slider, words = [], nav }) {
     const grd = ctx.createLinearGradient(0, y, 0, y + 6 * m);
     grd.addColorStop(0, '#FBFDFC'); grd.addColorStop(1, '#75838A');
     ctx.fillStyle = grd; ctx.strokeStyle = 'rgba(22, 16, 6, .7)'; ctx.lineWidth = 0.7;
-    ctx.beginPath(); ctx.roundRect(cx - toothIn - 1.5 * m, y, toothIn + 0.5 * m, 6 * m, 1.6 * m); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(cx - toothIn - 1.5 * m, y, toothIn + 0.5 * m, 6 * m, 1.6 * m);
+    else ctx.rect(cx - toothIn - 1.5 * m, y, toothIn + 0.5 * m, 6 * m);
+    ctx.fill(); ctx.stroke();
   }
 
   function mirror() { ctx.translate(W, 0); ctx.scale(-1, 1); }

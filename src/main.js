@@ -70,7 +70,9 @@ function initHero() {
   const st = door.st;
   if (reduce) { st.z = 1; st.s = 1; }
   door.draw();
-  const draw = door.draw;
+  let dirty = false;
+  const draw = () => { dirty = true; };
+  gsap.ticker.add(() => { if (dirty) { dirty = false; door.draw(); } });
 
   // Snow belongs outside the tent, so the weather canvas is clipped to the door opening.
   if (ambient) ambient.setClip((ctx, w, h) => (window.scrollY > $('.hero').offsetHeight ? false : door.clip(ctx, w, h)));
@@ -108,7 +110,7 @@ function initHero() {
   });
   // arriving part-way down the page (a reload, or a link to a section): skip straight to the opened door
   Promise.all([document.fonts.ready, videoReady]).then(() => {
-    if (window.scrollY > window.innerHeight * 0.5) { intro.progress(1); st.a = 0; draw(); } else intro.play();
+    if (window.scrollY > window.innerHeight * 0.5) intro.progress(1); else intro.play();
   });
 
   // anyone who scrolls on before the door has finished opening gets the finished door, nav and all
