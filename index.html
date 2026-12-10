@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-theme="dawn" data-over="film">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dhaar: camps on the ridge, Chakrata</title>
+  <meta name="description" content="Tents pitched for you at the best views around Chakrata, Uttarakhand, with warm bedding and hot Pahadi food. From ₹349 a night.">
+  <meta name="theme-color" content="#0E1A2A">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gosling-dude.github.io/dhaar-camps/">
+  <meta property="og:title" content="Dhaar: wake up on the ridge">
+  <meta property="og:description" content="Tents pitched for you at the best views around Chakrata, with warm bedding and hot Pahadi food. From ₹349 a night.">
+  <meta property="og:image" content="https://gosling-dude.github.io/dhaar-camps/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/erode.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/switzer.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/media/hero-poster.webp" as="image">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#idea">Skip to content</a>
+  <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Dhaar, back to top">
+      <svg class="nav__mark" viewBox="0 0 34 22" aria-hidden="true"><path d="M1.5 20.5 12 5l5 7.2 3.6-4.7L32.5 20.5"/></svg>
+      <span>dhaar</span>
+    </a>
+    <div class="clock" aria-hidden="true">
+      <svg viewBox="0 0 48 28"><path class="clock__arc" d="M4 25A20 20 0 0 1 44 25"/><line class="clock__ground" x1="1" y1="25" x2="47" y2="25"/><circle class="clock__dot" cx="4" cy="25" r="3.2"/></svg>
+      <span class="clock__time">6:40 am</span>
+    </div>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#spots">Spots</a>
+      <a href="#seasons">Seasons</a>
+      <a href="#included">What you get</a>
+      <a href="#fire">Food</a>
+    </nav>
+    <a class="btn btn--solid nav__cta" href="#book">Check dates</a>
+  </header>
+
+  <main>
+    <!-- 6:40 am. You are inside the tent; the door opens on the valley. -->
+    <section class="hero" id="top" data-theme="dawn" data-ambient="snow" data-clock="6:40">
+      <div class="hero__stage">
+        <div class="hero__media">
+          <video class="hero__video" muted loop playsinline preload="auto" poster="/media/hero-poster.webp" aria-hidden="true">
+            <source src="/media/hero.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="hero__scrim"></div>
+
+        <svg class="flaps" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="clothL" x1="1" y1="0.75" x2="0" y2="0">
+              <stop offset="0" stop-color="#F3BC55"/><stop offset=".38" stop-color="#C88A2B"/><stop offset="1" stop-color="#4E300B"/>
+            </linearGradient>
+            <linearGradient id="clothR" x1="0" y1="0.75" x2="1" y2="0">
+              <stop offset="0" stop-color="#F3BC55"/><stop offset=".38" stop-color="#C88A2B"/><stop offset="1" stop-color="#4E300B"/>
+            </linearGradient>
+          </defs>
+          <path class="flap" id="flapL" fill="url(#clothL)"/>
+          <path class="flap" id="flapR" fill="url(#clothR)"/>
+          <path class="hem" id="hemL"/><path class="hem" id="hemR"/>
+          <path class="zip" id="zipL"/><path class="zip" id="zipR"/>
+        </svg>
+
+        <p class="hero__morning" aria-hidden="true"><span class="gm gm--l">Good</span><span class="gm gm--r">morning.</span></p>
+
+        <div class="hero__fore">
+          <div class="hero__copy">
+            <h1 class="hero__title">
+              <span class="line"><span class="line__in">Wake up</span></span>
+              <span class="line"><span class="line__in">on the ridge.</span></span>
+            </h1>
+            <p class="hero__lede">We pitch your tent at the best views around Chakrata, with warm bedding and hot Pahadi food. From ₹349 a night.</p>
+            <div class="hero__cta">
+              <a class="btn btn--solid" href="#book">Check dates</a>
+              <a class="btn btn--ghost" href="#spots">See the spots</a>
+            </div>
+          </div>
+
+          <dl class="hero__meta">
+            <div><dt>Where</dt><dd>Chakrata, Uttarakhand</dd></div>
+            <div><dt>Height</dt><dd>2,118 m</dd></div>
+            <div><dt>From Dehradun</dt><dd>90 km</dd></div>
+          </dl>
+        </div>
+        <div class="hero__hint"><p><span></span>Scroll to step outside</p></div>
+      </div>
+      <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 121V74l118-36 96 24L372 14l92 38 86-22 148 50L858 22l128 44 112-22 136 42 206-50v87z"/></svg>
+    </section>
+
+    <!-- 8:15 am. The idea, and the arithmetic. -->
+    <section class="idea" id="idea" data-theme="snow" data-ambient="snow" data-clock="8:15">
+      <div class="idea__top">
+        <p class="stamp">8:15 am</p>
+        <p class="statement">In season, a resort room around Chakrata runs <span class="was">₹3,000 to ₹4,500</span> a night, and most camps start at ₹1,500 a head. We pitch you a tent on a better view, with warm bedding and a hot dinner, for <span class="now">under ₹500.</span></p>
+      </div>
+
+      <div class="idea__grid">
+        <figure class="arch idea__fig" data-reveal>
+          <img src="/media/ridge-camp-960.webp" srcset="/media/ridge-camp-960.webp 960w, /media/ridge-camp-1920.webp 1920w" sizes="(min-width: 900px) 42vw, 92vw" alt="Dome tents on a high ridge at sunrise with snow peaks behind" loading="lazy" decoding="async" data-speed="1">
+        </figure>
+
+        <div class="idea__side">
+          <p class="idea__body">Most of what you pay a resort is for the building. We skip the building. You get a tent that is already standing, a sleeping bag made for the cold, and dinner cooked a few steps from where you sit.</p>
+
+          <form class="calc" id="calc" aria-labelledby="calc-title" onsubmit="return false">
+            <h2 class="calc__title" id="calc-title">Work out your trip</h2>
+            <div class="calc__row">
+              <div class="stepper" data-key="nights" data-min="1" data-max="14">
+                <span class="stepper__label" id="l-nights">Nights</span>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="One night fewer">−</button>
+                <output class="stepper__val" aria-labelledby="l-nights">2</output>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="One night more">+</button>
+              </div>
+              <div class="stepper" data-key="people" data-min="1" data-max="20">
+                <span class="stepper__label" id="l-people">People</span>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="One person fewer">−</button>
+                <output class="stepper__val" aria-labelledby="l-people">2</output>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="One person more">+</button>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="calc-meals" checked>
+              <span class="switch__track" aria-hidden="true"></span>
+              <span>Include dinner, breakfast and a bonfire</span>
+            </label>
+
+            <div class="calc__out" aria-live="polite">
+              <div class="bar bar--hotel">
+                <div class="bar__head"><span>A resort, in season</span><strong><span data-out="hotel">₹7,000</span></strong></div>
+                <div class="bar__track"><i data-bar="hotel"></i></div>
+              </div>
+              <div class="bar bar--dhaar">
+                <div class="bar__head"><span>Dhaar</span><strong><span data-out="dhaar">₹1,996</span></strong></div>
+                <div class="bar__track"><i data-bar="dhaar"></i></div>
+              </div>
+              <p class="calc__keep">You keep <span data-out="keep">₹5,004</span></p>
+            </div>
+            <p class="calc__note">Resort figure assumes ₹3,500 a room a night with two people to a room, about the middle of in-season rates. Budget hotels cost less. Our prices are indicative for this preview.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12:10 pm. Where you can pitch. -->
+    <section class="spots" id="spots" data-theme="forest" data-ambient="motes" data-clock="12:10">
+      <div class="spots__head">
+        <p class="stamp">12:10 pm</p>
+        <h2 class="h2" data-split>Pick your view.</h2>
+        <p class="lede">Six places around Chakrata where we pitch. Choose by what you want to wake up to: snow, a waterfall, old deodars, or the whole Himalayan wall.</p>
+      </div>
+      <div class="spots__grid">
+        <div class="map" id="map">
+          <canvas class="map__topo" aria-hidden="true"></canvas>
+          <svg class="map__svg" role="img" aria-label="Sketch map of the six camping spots around Chakrata"></svg>
+          <div class="map__readout" aria-live="polite">
+            <p class="map__name">Chakrata town</p>
+            <p class="map__coords">30.70° N, 77.87° E</p>
+            <p class="map__alt"><span>2,118</span> m</p>
+          </div>
+          <p class="map__note">Positions are real. Contour lines are a sketch.</p>
+        </div>
+        <div class="spots__list" id="spots-list"></div>
+      </div>
+    </section>
+
+    <!-- 2:00 pm. The year on the ridge. -->
+    <section class="seasons" id="seasons" data-theme="noon" data-ambient="season" data-clock="14:00">
+      <div class="seasons__head">
+        <p class="stamp">2:00 pm</p>
+        <h2 class="h2" data-split>When to come.</h2>
+      </div>
+      <div class="seasons__tabs" role="tablist" aria-label="Season" id="season-tabs"></div>
+      <div class="seasons__body">
+        <div class="seasons__media" id="season-media"></div>
+        <div class="seasons__text" id="season-text" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4:30 pm. How it works, and what is in the price. -->
+    <section class="included" id="included" data-theme="snow" data-ambient="none" data-clock="16:30">
+      <div class="included__head">
+        <p class="stamp">4:30 pm</p>
+        <h2 class="h2" data-split>We carry it up. You just arrive.</h2>
+      </div>
+      <div class="included__grid">
+        <figure class="arch included__fig" data-reveal>
+          <video muted loop playsinline preload="none" poster="/media/pitch-poster.webp" data-src="/media/pitch.mp4" data-lazy aria-label="A camp host hammering in a tent peg"></video>
+        </figure>
+        <ol class="steps" id="steps"></ol>
+      </div>
+
+      <div class="kit">
+        <h3 class="h3">In every stay, ₹349 a person a night</h3>
+        <ul class="kit__list" id="kit"></ul>
+        <h3 class="h3 kit__more">With meals, ₹150 more</h3>
+        <ul class="kit__list kit__list--meals" id="meals"></ul>
+      </div>
+    </section>
+
+    <!-- 5:40 pm. Fire and food. -->
+    <section class="fire" id="fire" data-theme="dusk" data-ambient="embers" data-clock="17:40">
+      <div class="fire__pin"><div class="fire__stage">
+        <video class="fire__video" muted loop playsinline preload="none" poster="/media/campfire-poster.webp" data-src="/media/campfire.mp4" data-lazy aria-hidden="true"></video>
+        <div class="fire__scrim"></div>
+        <div class="fire__copy">
+          <p class="stamp">5:40 pm</p>
+          <h2 class="h2 h2--xl" data-split>Dinner is on the fire.</h2>
+          <p class="lede">Cooked at camp by people from the villages nearby, and served hot where you sit.</p>
+        </div>
+      </div></div>
+      <ul class="menu">
+        <li class="menu__item">
+          <figure data-reveal><img src="/media/food-rajma-800.webp" srcset="/media/food-rajma-800.webp 800w, /media/food-rajma-1600.webp 1600w" sizes="(min-width: 900px) 28vw, 80vw" alt="A plate of rajma with rice and chutney" loading="lazy" decoding="async"></figure>
+          <h3 class="h3">Rajma-chawal</h3>
+          <p>Chakrata rajma, the bean these hills are known for, slow-cooked and served over rice.</p>
+        </li>
+        <li class="menu__item menu__item--low">
+          <figure data-reveal><img src="/media/food-maggi-800.webp" srcset="/media/food-maggi-800.webp 800w, /media/food-maggi-1600.webp 1600w" sizes="(min-width: 900px) 28vw, 80vw" alt="A steaming plate of Maggi noodles with tomato and coriander" loading="lazy" decoding="async"></figure>
+          <h3 class="h3">Maggi at 2,800 m</h3>
+          <p>It tastes better up here. Nobody has worked out why.</p>
+        </li>
+        <li class="menu__item">
+          <figure data-reveal><video muted loop playsinline preload="none" poster="/media/kettle-poster.webp" data-src="/media/kettle.mp4" data-lazy aria-label="Tea being poured from a kettle beside a campfire"></video></figure>
+          <h3 class="h3">Chai, all evening</h3>
+          <p>The kettle stays on the fire until the last person goes to sleep.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 9:00 pm. The sky. -->
+    <section class="night" id="night" data-theme="night" data-ambient="stars" data-clock="21:00">
+      <div class="night__pin"><div class="night__stage">
+        <video class="night__video" muted loop playsinline preload="none" poster="/media/night-poster.webp" data-src="/media/night.mp4" data-lazy aria-hidden="true"></video>
+        <div class="night__scrim"></div>
+        <div class="night__copy">
+          <p class="stamp">9:00 pm</p>
+          <h2 class="h2 night__h" data-split>By nine the valley goes dark. Then the sky switches on.</h2>
+        </div>
+      </div></div>
+      <div class="night__after">
+        <p class="lede night__lede">There are no streetlights on the ridge. On a clear night you can pick out the Milky Way from inside your sleeping bag.</p>
+        <div class="night__collage">
+          <figure class="night__a" data-reveal><img src="/media/night-range-960.webp" srcset="/media/night-range-960.webp 960w, /media/night-range-1920.webp 1920w" sizes="(min-width: 900px) 58vw, 92vw" alt="A lit tent below snow peaks and the Milky Way" loading="lazy" decoding="async" data-speed="1"></figure>
+          <figure class="night__b" data-reveal><img src="/media/night-tent-700.webp" srcset="/media/night-tent-700.webp 700w, /media/night-tent-1200.webp 1200w" sizes="(min-width: 900px) 26vw, 60vw" alt="A yellow tent glowing under the Milky Way above a mountain silhouette" loading="lazy" decoding="async" data-speed="1.6"></figure>
+          <figcaption class="night__cap">A lit tent is the brightest thing for kilometres.</figcaption>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6:40 am again. Book. -->
+    <section class="book" id="book" data-theme="sunrise" data-ambient="snow" data-clock="30:40">
+      <div class="book__head">
+        <p class="stamp">6:40 am, next morning</p>
+        <h2 class="h2 h2--xl" data-split>Tomorrow could start like this.</h2>
+      </div>
+      <div class="book__grid">
+        <form class="form" id="book-form" novalidate>
+          <div class="field field--wide">
+            <label for="f-spot">Where</label>
+            <select id="f-spot" name="spot"></select>
+          </div>
+          <div class="field">
+            <label for="f-date">Check-in</label>
+            <input id="f-date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="f-nights">Nights</label>
+            <input id="f-nights" name="nights" type="number" min="1" max="14" value="2" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="f-people">People</label>
+            <input id="f-people" name="people" type="number" min="1" max="20" value="2" inputmode="numeric" required>
+          </div>
+          <div class="field field--check">
+            <label class="switch">
+              <input type="checkbox" id="f-meals" name="meals" checked>
+              <span class="switch__track" aria-hidden="true"></span>
+              <span>Dinner, breakfast and a bonfire</span>
+            </label>
+          </div>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone or WhatsApp</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="field field--wide form__end">
+            <button class="btn btn--solid btn--lg" type="submit">Request these dates</button>
+            <p class="form__status" id="form-status" role="status"></p>
+          </div>
+        </form>
+
+        <aside class="trip" aria-label="Your trip">
+          <figure class="trip__fig"><img src="/media/inside-tent-960.webp" srcset="/media/inside-tent-960.webp 960w, /media/inside-tent-1920.webp 1920w" sizes="(min-width: 900px) 34vw, 92vw" alt="Snow peaks seen from inside a tent hung with small lights" loading="lazy" decoding="async"></figure>
+          <div class="trip__body">
+            <h3 class="h3">Your trip</h3>
+            <dl class="trip__lines">
+              <div><dt data-trip="where">Deoban</dt><dd data-trip="when">2 nights</dd></div>
+              <div><dt data-trip="who">2 people, with meals</dt><dd data-trip="rate">₹499 each a night</dd></div>
+            </dl>
+            <p class="trip__total"><span>Total</span><strong data-trip="total">₹1,996</strong></p>
+            <p class="trip__vs">A resort room for the same nights would be about <span data-trip="hotel">₹7,000</span>.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="faq">
+        <h3 class="h3">Before you ask</h3>
+        <div class="faq__list" id="faq"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" data-theme="night" data-ambient="stars">
+    <div class="foot__top">
+      <p class="foot__word" aria-hidden="true">dhaar</p>
+      <svg class="foot__ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 112 L140 70 L210 92 L330 34 L420 78 L520 50 L610 96 L740 22 L850 82 L940 58 L1050 98 L1200 62"/></svg>
+    </div>
+    <div class="foot__grid">
+      <p class="foot__gloss"><span lang="hi">धार</span> is the Pahadi word for a ridge. We pitch tents on them, around <span lang="hi">चकराता</span>.</p>
+      <div class="foot__col">
+        <p>Chakrata, Dehradun district<br>Uttarakhand, India</p>
+        <p class="foot__soon">WhatsApp and Instagram arrive with launch.</p>
+      </div>
+      <div class="foot__col">
+        <a href="#spots">Spots</a>
+        <a href="#seasons">Seasons</a>
+        <a href="#included">What you get</a>
+        <a href="#book">Check dates</a>
+      </div>
+    </div>
+    <details class="credits">
+      <summary>Photo and video credits</summary>
+      <ul id="credits"></ul>
+    </details>
+    <p class="foot__fine">This is a preview of the site. Bookings and payments are not live yet.</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
