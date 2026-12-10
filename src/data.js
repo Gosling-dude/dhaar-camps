@@ -13,6 +13,8 @@ export const PRICING = {
   hotelRoomSleeps: 2,
 };
 
+// Each spot shows a short looping clip (public/media/spot-*.mp4). They are stock footage standing in
+// for the real places until the team films its own camps; see CREDITS.md.
 export const SPOTS = [
   {
     id: 'chilmiri',
@@ -22,8 +24,8 @@ export const SPOTS = [
     lat: 30.6696, lon: 77.8829, alt: 2170,
     distance: '4 km from town',
     best: 'All year',
-    img: 'spot-chilmiri', pos: '84% 50%',
-    alt_text: 'A flat grassy ridge edged with conifers under a clear evening sky at Chilmiri, Chakrata',
+    video: 'spot-chilmiri',
+    alt_text: 'The sun going down behind a line of ridges, with fir trees in silhouette',
   },
   {
     id: 'tiger',
@@ -33,8 +35,8 @@ export const SPOTS = [
     lat: 30.7049, lon: 77.8939, alt: 1395,
     distance: '20 km by road, then a short walk',
     best: 'September to June',
-    img: 'spot-tiger', pos: '50% 62%', tall: true,
-    alt_text: 'Tiger Falls dropping in a single white column into a dark pool',
+    video: 'spot-tiger', tall: true,
+    alt_text: 'A waterfall running down dark rock between banks of green',
   },
   {
     id: 'deoban',
@@ -44,8 +46,8 @@ export const SPOTS = [
     lat: 30.7519, lon: 77.8686, alt: 2865,
     distance: '13 km from town, forest permit needed',
     best: 'April to November',
-    img: 'spot-deoban', pos: '50% 50%',
-    alt_text: 'The old forest rest house at Deoban in warm evening light',
+    video: 'spot-deoban',
+    alt_text: 'A line of snow peaks above dark forested ridges, with cloud in the valley',
   },
   {
     id: 'lokhandi',
@@ -55,8 +57,8 @@ export const SPOTS = [
     lat: 30.7575, lon: 77.8080, alt: 2545,
     distance: '18 km from town',
     best: 'January and February for snow',
-    img: 'spot-lokhandi-b', pos: '50% 60%',
-    alt_text: 'Three people playing on a snow-covered road between misty deodar trees near Lokhandi',
+    video: 'spot-lokhandi',
+    alt_text: 'A road running through snow-covered conifers in falling snow, seen from above',
   },
   {
     id: 'budher',
@@ -66,8 +68,8 @@ export const SPOTS = [
     lat: 30.7744, lon: 77.7901, alt: 2760,
     distance: '22 km from town, then a 2.5 km walk',
     best: 'April to June, September to November',
-    img: 'spot-budher', pos: '50% 60%',
-    alt_text: 'Horses grazing on the green meadow at Moila Top with deodar forest and clouds behind',
+    video: 'spot-budher',
+    alt_text: 'Two horses and a foal grazing on a green meadow below a forested hill',
   },
   {
     id: 'kanasar',
@@ -77,8 +79,8 @@ export const SPOTS = [
     lat: 30.7799, lon: 77.8331, alt: 2180,
     distance: '26 km from town',
     best: 'March to November',
-    img: 'spot-kanasar', pos: '50% 70%',
-    alt_text: 'Mist lifting off a slope of dense deodar forest near Chakrata',
+    video: 'spot-kanasar',
+    alt_text: 'Tall conifer trunks with sunlight falling across the forest floor',
   },
 ];
 
@@ -157,12 +159,7 @@ export const FAQS = [
 
 // Shown in the footer. Stock photos stand in until the team has photographs of its own camps.
 export const CREDITS = [
-  ['Tiger Falls', 'Sidharth Maithani', 'Unsplash'],
-  ['Forest in mist, Chakrata', 'Devang Saklani', 'Unsplash'],
-  ['Moila Top meadow', 'Daniel Romanson', 'Wikimedia Commons, CC0'],
-  ['Deoban rest house', 'Puneetcps', 'Wikimedia Commons, CC BY-SA 4.0'],
-  ['Snow near Lokhandi', 'RishabhSanta', 'Wikimedia Commons, CC BY-SA 4.0'],
-  ['Chilmiri ridge and the Himalayan range', 'Ashish Gupta', 'Wikimedia Commons, CC BY 2.0'],
+  ['Himalayan range in autumn', 'Ashish Gupta', 'Wikimedia Commons, CC BY 2.0'],
   ['Tents on a ridge', 'Jimmy Liu', 'Unsplash'],
   ['View from inside a tent', 'Marcus Lenk', 'Unsplash'],
   ['Tent under the Milky Way', 'Raghav Yadav', 'Unsplash'],
@@ -171,5 +168,5 @@ export const CREDITS = [
   ['Deodars in mist', 'Asha Pradhan', 'Unsplash'],
   ['Rajma-chawal', 'Paul', 'Unsplash'],
   ['Maggi', 'Kaushal Premlani', 'Unsplash'],
-  ['Video clips', 'Mixkit', 'Mixkit free licence'],
+  ['All video clips, including the six spots', 'Mixkit', 'Mixkit free licence'],
 ];

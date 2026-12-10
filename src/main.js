@@ -21,7 +21,7 @@ const deg = (v) => String(Math.round(v)).replace('-', '−');
 
 // Which pairs of widths each picture was exported at (see scripts/build-media.sh).
 const WIDE = ['season-winter', 'season-monsoon', 'season-autumn'];
-const TALL = ['spot-tiger', 'season-spring'];
+const TALL = ['season-spring'];
 function picture(name, alt, sizes, pos) {
   const [small, large] = WIDE.includes(name) ? [960, 1920] : TALL.includes(name) ? [700, 1200] : [800, 1600];
   return `<img src="${media(`${name}-${small}.webp`)}" srcset="${media(`${name}-${small}.webp`)} ${small}w, ${media(`${name}-${large}.webp`)} ${large}w" sizes="${sizes}" alt="${alt}" loading="lazy" decoding="async"${pos ? ` style="object-position:${pos}"` : ''}>`;
@@ -41,7 +41,7 @@ function scrollToTarget(target) {
 function renderContent() {
   $('#spots-list').innerHTML = SPOTS.map((s) => `
     <article class="spot" data-spot="${s.id}">
-      <figure class="spot__fig${s.tall ? ' spot__fig--tall' : ''}" data-reveal>${picture(s.img, s.alt_text, '(min-width: 900px) 42vw, 92vw', s.pos)}</figure>
+      <figure class="spot__fig${s.tall ? ' spot__fig--tall' : ''}" data-reveal><video muted loop playsinline preload="none" poster="${media(`${s.video}-poster.webp`)}" data-src="${media(`${s.video}.mp4`)}" data-lazy data-speed="0.8" aria-label="${s.alt_text}"></video></figure>
       <p class="spot__tag">${s.tag}</p>
       <h3 class="spot__name">${s.name}</h3>
       <p class="spot__body">${s.body}</p>
