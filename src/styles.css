@@ -137,6 +137,8 @@ html[data-over="film"] .nav::before { opacity: 0; }
 .hero__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0E1A2A; color: #F4F5F3; }
 .hero__media { position: absolute; inset: 0; }
 .hero__video { position: absolute; inset: 0; }
+/* on a phone, frame the right of the shot so the moon and the snowy fir stay in view */
+@media (max-width: 699px) { .hero__video { object-position: 76% 50%; } }
 .hero__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 26, .3) 0%, rgba(8, 14, 26, 0) 26%, rgba(8, 14, 26, .08) 50%, rgba(8, 14, 26, .82) 100%); }
 
 .flaps { position: absolute; left: -1px; top: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; transform-origin: 50% 0; will-change: transform; }
@@ -338,6 +340,7 @@ html.js .ico path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 }
 .fire__copy, .night__copy { position: absolute; left: var(--pad); right: var(--pad); top: clamp(6.5rem, 18vh, 11rem); max-width: 60rem; color: #F7EBDA; }
 .night__copy { color: #E4EAF4; }
+.fire__copy, .night__copy { text-shadow: 0 1px 22px rgba(10, 8, 14, .7); }
 .fire__copy .stamp, .night__copy .stamp { color: rgba(247, 235, 218, .72); }
 .fire__copy .lede { color: rgba(247, 235, 218, .85); }
 
