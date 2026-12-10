@@ -2,17 +2,13 @@
 
 Every picture was resized and colour-graded for the site (see `scripts/build-media.sh`). Pictures under a share-alike licence remain under that licence in their adapted form.
 
-## Photographs of Chakrata and nearby
+## Photograph of Chakrata
 
 | On the site | Photographer | Source and licence |
 | --- | --- | --- |
-| Tiger Falls | Sidharth Maithani | [Unsplash](https://unsplash.com/photos/a-large-waterfall-in-the-middle-of-a-forest-Y8NXPWr2QCw), Unsplash Licence |
-| Kanasar panel (forest in mist, Chakrata) | Devang Saklani | [Unsplash](https://unsplash.com/photos/foggy-mountain-forest-shrouded-in-mist-K-fVNAyzHtc), Unsplash Licence |
-| Budher and Moila Top (meadow) | Daniel Romanson | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Moila_top_Uttarakhand_India.jpg), CC0 |
-| Deoban (forest rest house) | Puneetcps | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Deoban.jpg), CC BY-SA 4.0 |
-| Lokhandi (snow on the road) | RishabhSanta | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tire_tracks.jpg), CC BY-SA 4.0 |
-| Chilmiri Neck (sunset point) | Ashish Gupta | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Moila_Tibba_Panorama_at_Chirmiri_top_sunset_point2_(33146543192).jpg), CC BY 2.0 |
 | Autumn (Himalayan range from the Moila road) | Ashish Gupta | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Moila_Tibba_DSC_8474-2_(33173958161).jpg), CC BY 2.0 |
+
+The first version of the site showed a real photograph of each of the six spots. Those were replaced by video clips and are no longer shipped. If you want them back, they were: Tiger Falls by Sidharth Maithani and forest in mist at Chakrata by Devang Saklani (both Unsplash), and on Wikimedia Commons the Moila Top meadow by Daniel Romanson (CC0), Deoban rest house by Puneetcps (CC BY-SA 4.0), snow near Lokhandi by RishabhSanta (CC BY-SA 4.0) and Chilmiri sunset point by Ashish Gupta (CC BY 2.0).
 
 ## Photographs from elsewhere, standing in for the real camps
 
@@ -43,6 +39,19 @@ All clips are from [Mixkit](https://mixkit.co), used under the Mixkit Stock Vide
 | Chai | [People pouring a warm drink around a campfire](https://mixkit.co/free-stock-video/people-pouring-a-warm-drink-around-a-campfire-513/) |
 | Pitching the tent | [Man putting up his tent](https://mixkit.co/free-stock-video/man-putting-up-his-tent-43141/) |
 | Night sky | [Colorful lit tents with time lapse of night sky and stars](https://mixkit.co/free-stock-video/colorful-lit-tents-with-time-lapse-of-night-sky-and-15814/) |
+
+### The six spots
+
+These stand in for the real places. None was filmed at the spot it is shown beside, or anywhere near Chakrata.
+
+| Shown beside | Clip |
+| --- | --- |
+| Chilmiri Neck | [Sunrise in snowy mountains, static shot](https://mixkit.co/free-stock-video/sunrise-in-snowy-mountains-static-shot-19243/) |
+| Tiger Falls | [Lush waterfall in forest](https://mixkit.co/free-stock-video/lush-waterfall-in-forest-2179/) |
+| Deoban | [Snow mountains pine covered](https://mixkit.co/free-stock-video/snow-mountains-pine-covered-3330/) |
+| Lokhandi | [Road through a foggy winter forest](https://mixkit.co/free-stock-video/road-through-a-foggy-winter-forest-30416/) |
+| Budher and Moila Top | [Horses family grazing in the meadow](https://mixkit.co/free-stock-video/horses-family-grazing-in-the-meadow-17790/) |
+| Kanasar | [The camera slowly slides into the tranquil forest](https://mixkit.co/free-stock-video/the-camera-slowly-slides-into-the-tranquil-forest-on-a-50847/) |
 
 ## Typefaces
 

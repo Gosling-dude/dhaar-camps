@@ -25,6 +25,7 @@ npm run preview  # serve the production build
 | `src/main.js` | Animation and behaviour for every section |
 | `src/ambient.js` | The weather canvas: snow, dust, embers, stars, petals, rain, leaves |
 | `src/map.js` | The spot map. Pins use each spot's real latitude and longitude; the contour lines are a sketch |
+| `src/door.js` | The tent door in the hero: cloth, zip teeth and the slider with its pull |
 | `public/media` | Photos and video clips, already graded and compressed |
 | `scripts/build-media.sh` | How the media was made from the source files (ffmpeg and cwebp) |
 | `scripts/shoot.mjs` | Takes screenshots of the running site at chosen scroll positions |
@@ -33,14 +34,15 @@ npm run preview  # serve the production build
 
 The page is one day at camp. Each section has a time of day, the background colour travels with it, and the small clock in the nav follows your scroll.
 
-1. 6:40 am. You are inside the tent. The door flaps open on the valley.
+1. 6:40 am. You are inside the tent. The zip runs up the door and the flaps open on the valley.
 2. 8:15 am. The idea and the price, with a calculator against a resort room.
-3. 12:10 pm. Six spots on a map that follows the list as you scroll.
+3. 12:10 pm. Six spots on a map that follows the list as you scroll, each with a short looping clip.
 4. 2:00 pm. Seasons. Picking one changes the weather on the page.
 5. 4:30 pm. How it works and what is included.
 6. 5:40 pm. Fire and food.
 7. 9:00 pm. The night sky.
 8. 6:40 am, next morning. Booking form and questions.
+9. A few minutes before sunrise. The footer: first light behind the ridges.
 
 Visitors who ask their device for reduced motion get the same page without the animation.
 
@@ -50,7 +52,7 @@ These are placeholders or assumptions, and need the team's decision:
 
 - **Prices.** ₹349 a person a night, ₹150 more with meals. Set in `PRICING` in `src/data.js`.
 - **What is included.** The kit list, the toilet tent, the camp host and the meals are a reasonable guess at the offer, not a confirmed one.
-- **Photos of tents.** The camp shots are stock photographs from other places. Replace them with pictures of the real camps. The Chakrata landscape photos are real.
+- **Photos and clips.** Almost everything you see is stock. The camp photographs are from other places, and so are all six clips in "Pick your view": none of them was filmed at the spot it sits beside. They set the mood for this preview and should be replaced with the team's own pictures and footage of each place before launch. The one real picture of the area is the Himalayan range in the autumn panel.
 - **Permissions.** The copy says camps are set up only where camping is permitted and that forest permits are arranged. That has to be true before launch. See "Rules worth knowing" below.
 - **Contact details.** There is no phone number, WhatsApp link or Instagram handle yet.
 

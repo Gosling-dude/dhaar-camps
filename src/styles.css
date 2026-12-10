@@ -164,7 +164,7 @@ html.js .hero__morning { opacity: 0; }
 .hero__fore > * { pointer-events: auto; }
 .hero__copy { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(4.75rem, 11vh, 7.5rem); max-width: 64rem; }
 /* sized against height as well as width, so on a short laptop screen it stays clear of the door flaps */
-.hero__title { font: 400 clamp(3rem, min(13.2vw, 15.5vh), 10rem)/.9 var(--font-display); letter-spacing: -.038em; }
+.hero__title { font: 400 clamp(3rem, min(13.2vw, 14.6vh), 10rem)/.9 var(--font-display); letter-spacing: -.038em; }
 .line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
 .line__in { display: block; will-change: transform; }
 .hero__lede { font-size: var(--step-1); line-height: 1.4; max-width: 27em; margin-top: clamp(1.1rem, 2.4vw, 1.9rem); color: rgba(244, 245, 243, .92); }

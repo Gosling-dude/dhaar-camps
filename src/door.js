@@ -88,8 +88,8 @@ export function createDoor({ canvas, slider, words = [], nav }) {
     } else {
       const t = (s - 0.5) / 0.5;
       p1 = [cx - jog - 0.012 * W, lerp(ys0 + 0.30 * L, ys0 + 0.105 * H, t)];
-      p2 = [lerp(cx - 0.16 * W, 0.315 * W, t), lerp(ys0 + 0.64 * L, ys0 + 0.215 * H, t)];
-      p3 = [xWall, lerp(yFloor, ys0 + 0.245 * H, t)];
+      p2 = [lerp(cx - 0.16 * W, 0.315 * W, t), lerp(ys0 + 0.64 * L, Math.max(0.32 * H, ys0 + 0.1 * H), t)];
+      p3 = [xWall, lerp(yFloor, Math.max(0.35 * H, ys0 + 0.12 * H), t)];
     }
     let ys = ys0;
     if (u > 0) {
