@@ -36,7 +36,7 @@ The page is one day at camp. Each section has a time of day, the background colo
 
 1. 6:40 am. You are inside the tent. The zip runs up the door and the flaps open on the valley.
 2. 8:15 am. The idea and the price, with a calculator against a resort room.
-3. 12:10 pm. Six spots on a map that follows the list as you scroll, each with a short looping clip.
+3. 12:10 pm. Six spots on a map that follows the list as you scroll, each with a short looping film of three shots.
 4. 2:00 pm. Seasons. Picking one changes the weather on the page.
 5. 4:30 pm. How it works and what is included.
 6. 5:40 pm. Fire and food.
@@ -52,7 +52,7 @@ These are placeholders or assumptions, and need the team's decision:
 
 - **Prices.** ₹349 a person a night, ₹150 more with meals. Set in `PRICING` in `src/data.js`.
 - **What is included.** The kit list, the toilet tent, the camp host and the meals are a reasonable guess at the offer, not a confirmed one.
-- **Photos and clips.** Almost everything you see is stock. The camp photographs are from other places, and so are all six clips in "Pick your view": none of them was filmed at the spot it sits beside. They set the mood for this preview and should be replaced with the team's own pictures and footage of each place before launch. The one real picture of the area is the Himalayan range in the autumn panel.
+- **Photos and clips.** Almost everything you see is stock. The camp photographs are from other places, and so are the films in "Pick your view" (three stock shots for each spot): none of them was filmed at the spot it sits beside. They set the mood for this preview and should be replaced with the team's own pictures and footage of each place before launch. The one real picture of the area is the Himalayan range in the autumn panel.
 - **Permissions.** The copy says camps are set up only where camping is permitted and that forest permits are arranged. That has to be true before launch. See "Rules worth knowing" below.
 - **Contact details.** There is no phone number, WhatsApp link or Instagram handle yet.
 

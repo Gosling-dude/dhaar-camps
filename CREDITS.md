@@ -42,16 +42,16 @@ All clips are from [Mixkit](https://mixkit.co), used under the Mixkit Stock Vide
 
 ### The six spots
 
-These stand in for the real places. None was filmed at the spot it is shown beside, or anywhere near Chakrata.
+Each spot plays a short film cut from three clips. They stand in for the real places: none was filmed at the spot it is shown beside, or anywhere near Chakrata.
 
-| Shown beside | Clip |
+| Shown beside | Clips, in the order they play |
 | --- | --- |
-| Chilmiri Neck | [Sunrise in snowy mountains, static shot](https://mixkit.co/free-stock-video/sunrise-in-snowy-mountains-static-shot-19243/) |
-| Tiger Falls | [Lush waterfall in forest](https://mixkit.co/free-stock-video/lush-waterfall-in-forest-2179/) |
-| Deoban | [Snow mountains pine covered](https://mixkit.co/free-stock-video/snow-mountains-pine-covered-3330/) |
-| Lokhandi | [Road through a foggy winter forest](https://mixkit.co/free-stock-video/road-through-a-foggy-winter-forest-30416/) |
-| Budher and Moila Top | [Horses family grazing in the meadow](https://mixkit.co/free-stock-video/horses-family-grazing-in-the-meadow-17790/) |
-| Kanasar | [The camera slowly slides into the tranquil forest](https://mixkit.co/free-stock-video/the-camera-slowly-slides-into-the-tranquil-forest-on-a-50847/) |
+| Chilmiri Neck | [View of a valley seen from the clouds](https://mixkit.co/free-stock-video/view-of-a-valley-seen-from-the-clouds-18818/)<br>[Sunrise in snowy mountains, static shot (played backwards, as a sunset)](https://mixkit.co/free-stock-video/sunrise-in-snowy-mountains-static-shot-19243/)<br>[View to the horizon of a mountain range](https://mixkit.co/free-stock-video/view-to-the-horizon-of-a-mountain-range-in-a-5361/) |
+| Tiger Falls | [Waterfall in the middle of the forest](https://mixkit.co/free-stock-video/waterfall-in-the-middle-of-the-forest-9919/)<br>[Waterfall above a cave](https://mixkit.co/free-stock-video/waterfall-above-a-cave-20372/)<br>[A waterfall surrounded by mossy rocks](https://mixkit.co/free-stock-video/a-waterfall-surrounded-by-mossy-rocks-10144/) |
+| Deoban | [Snow mountains pine covered](https://mixkit.co/free-stock-video/snow-mountains-pine-covered-3330/)<br>[Himalayas mountain range with snow](https://mixkit.co/free-stock-video/himalayas-mountain-range-with-snow-14016/)<br>[Aerial view of clouds in a valley beneath snowy mountains](https://mixkit.co/free-stock-video/aerial-view-of-clouds-in-a-valley-beneath-snowy-mountains-48483/) |
+| Lokhandi | [Road through a foggy winter forest](https://mixkit.co/free-stock-video/road-through-a-foggy-winter-forest-30416/)<br>[Person walking in a snowy pine forest](https://mixkit.co/free-stock-video/person-walking-in-a-snowy-pine-forest-3313/)<br>[Slow motion of snow falling in the pine forest](https://mixkit.co/free-stock-video/slow-motion-of-snow-falling-in-the-pine-forest-25106/) |
+| Budher and Moila Top | [A green valley in the top of a mountain](https://mixkit.co/free-stock-video/a-green-valley-in-the-top-of-a-mountain-10098/)<br>[Horses family grazing in the meadow](https://mixkit.co/free-stock-video/horses-family-grazing-in-the-meadow-17790/)<br>[Horse feeding in a meadow](https://mixkit.co/free-stock-video/horse-feeding-in-a-meadow-38374/) |
+| Kanasar | [Cold and foggy forest landscape view](https://mixkit.co/free-stock-video/cold-and-foggy-forest-landscape-view-47655/)<br>[The camera slowly slides into the tranquil forest](https://mixkit.co/free-stock-video/the-camera-slowly-slides-into-the-tranquil-forest-on-a-50847/)<br>[Inside a forest of tall trees and vegetation](https://mixkit.co/free-stock-video/inside-a-forest-of-tall-trees-and-vegetation-34196/) |
 
 ## Typefaces
 

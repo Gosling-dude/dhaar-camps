@@ -21,6 +21,8 @@ GRADE[soft]="eq=saturation=0.74:contrast=0.98,colorbalance=bs=0.04:rh=0.02"
 GRADE[meadow]="eq=saturation=0.66:contrast=1.03:gamma=0.97,colorbalance=rs=-0.01:bs=0.05:gm=-0.04:rh=0.02:bh=-0.02"
 GRADE[ember]="eq=saturation=0.82:contrast=1.04,colorbalance=rs=-0.02:bs=0.06:rm=-0.02:rh=0.03:bh=-0.03"
 GRADE[snow]="eq=saturation=0.80:contrast=1.08:gamma=0.94,colorbalance=bs=0.05:bm=0.02:rh=0.01"
+GRADE[fall]="eq=saturation=0.86:contrast=1.06:gamma=0.84,colorbalance=rs=-0.01:bs=0.04:gm=-0.01:rh=0.02:bh=-0.02"
+GRADE[bloom]="eq=saturation=0.78:contrast=1.06:gamma=0.86,colorbalance=rs=-0.01:bs=0.04:rh=0.01:bh=-0.02"
 
 img() { # name src grade [large] [small]
   local name="$1" src="$SRC/$2.jpg" g="${GRADE[$3]}" lw="${4:-1600}" sw="${5:-800}"
@@ -72,40 +74,52 @@ ffmpeg -loglevel error -y -i "$VID/15814.mp4" -filter_complex "[0:v]fps=30,scale
 fi
 
 # --- the six spots -----------------------------------------------------------
-# Each clip is cropped to the frame it is shown in (5:4, or 4:5 for the waterfall).
-# sway: a camera move played out and back with eased ends, so the loop never jumps.
-#   name id start dur stretch crop grade crf [start on the far end]
-sway() {
-  local name="$1" id="$2" ss="$3" d="$4" k="$5" crop="$6" g="${GRADE[$7]}" crf="$8" far="$9"
-  local T=$(echo "$d * $k" | bc -l) order="[a][r]"
-  [[ -n "$far" ]] && order="[r][a]"
-  ffmpeg -loglevel error -y -ss "$ss" -t "$d" -i "$VID/$id.mp4" -filter_complex \
-    "[0:v]crop=$crop,$g,setpts='($T/PI)*acos(1-2*min(T\,$d)/$d)/TB',framerate=fps=25:interp_start=0:interp_end=255:scene=100,split[a][b];[b]reverse[r];${order}concat=n=2:v=1[v]" \
-    -map "[v]" "${enc[@]}" -crf "$crf" "$OUT/$name.mp4"
-  poster "$name"
-}
-# there: a locked-off shot with something alive in it, played forwards then backwards at its own speed
-there() { # name id start dur crop grade crf
-  local name="$1" id="$2" ss="$3" d="$4" crop="$5" g="${GRADE[$6]}" crf="$7"
-  ffmpeg -loglevel error -y -ss "$ss" -t "$d" -i "$VID/$id.mp4" -filter_complex \
-    "[0:v]fps=25,crop=$crop,$g,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[v]" \
-    -map "[v]" "${enc[@]}" -crf "$crf" "$OUT/$name.mp4"
+# Each spot is a short film: three shots that dissolve into one another and then back into the first,
+# so the loop has no seam. Shots are cropped to the frame they are shown in (5:4, or 4:5 for the waterfall).
+#   film name WxH[@OUTWxOUTH] crf  shot shot shot     where a shot is  id:start:seconds:crop_x:grade[:rev]
+# WxH is the crop taken from each 1280x720 source; the optional second size enlarges it (the tall
+# waterfall frame is only 576 px wide as cropped, which is thin for a large screen).
+film() {
+  local name="$1" size="${2%@*}" out="" crf="$3"
+  [[ "$2" == *@* ]] && out="${2#*@}"
+  shift 3
+  local w="${size%x*}" h="${size#*x}" f=0.9 i=0 filt="" cur len off
+  local -a inputs
+  for shot in "$@"; do
+    local -a s=("${(@s.:.)shot}")
+    inputs+=(-ss "${s[2]}" -t "${s[3]}" -i "$VID/${s[1]}.mp4")
+    filt+="[$i:v]fps=25,crop=$w:$h:${s[4]}:0"
+    [[ -n "$out" ]] && filt+=",scale=${out%x*}:${out#*x}:flags=lanczos"
+    filt+=",${GRADE[${s[5]}]}"
+    [[ -n "${s[6]}" ]] && filt+=",reverse"
+    filt+=",setpts=PTS-STARTPTS,format=yuv420p[s$i];"
+    (( i == 0 )) && len=$(echo "${s[3]} - $f" | bc -l)
+    i=$((i+1))
+  done
+  # the first shot gives up its opening moment; that piece goes on the very end to close the loop
+  filt+="[s0]split[a][b];[a]trim=start=$f,setpts=PTS-STARTPTS[c0];[b]trim=end=$f,setpts=PTS-STARTPTS[s$i];"
+  cur="c0"; local k=1
+  for shot in "${@:2}" close; do
+    off=$(echo "$len - $f" | bc -l)
+    filt+="[$cur][s$k]xfade=transition=fade:duration=$f:offset=${off}[x$k];"
+    if [[ "$shot" == close ]]; then len=$off; else local -a s=("${(@s.:.)shot}"); len=$(echo "$len + ${s[3]} - $f" | bc -l); fi
+    cur="x$k"; k=$((k+1))
+  done
+  ffmpeg -loglevel error -y "${inputs[@]}" -filter_complex "${filt%;}" -map "[$cur]" "${enc[@]}" -crf "$crf" "$OUT/$name.mp4"
   poster "$name"
 }
 
 if want spots; then
-sway  spot-chilmiri 19243 4    8   1.25 900:720:40:0  ember  27 far   # sun on a ridge line behind firs; starts high, sinks, comes back
-sway  spot-deoban   3330  0.5  6.5 1.4  900:720:190:0 cool   27       # forested ridges under a line of snow peaks
-sway  spot-lokhandi 30416 0.5  7   1.4  900:720:120:0 snow   31       # a road through snow-loaded firs, from above
-there spot-budher   17790 20.5 8   900:720:70:0       meadow 27       # horses grazing on a mountain meadow
-sway  spot-kanasar  50847 2    7   1.4  900:720:190:0 green  31       # tall conifer trunks with sun on the forest floor
-
-# the waterfall shot slides sideways at a steady 5.87 px a second; the crop slides with it, which leaves
-# a locked frame where only the water moves, and that cross-fades into a seamless loop
-ffmpeg -loglevel error -y -ss 0.5 -t 10 -i "$VID/2179.mp4" -filter_complex \
-  "[0:v]fps=25,scale=2560:1440:flags=bicubic,crop=1152:1440:'2*(440-5.87*(t+0.3))':0,scale=576:720:flags=lanczos,${GRADE[green]},split[a][b];[a]trim=start=1,setpts=PTS-STARTPTS[m];[b]trim=end=1,setpts=PTS-STARTPTS[h];[m][h]xfade=transition=fade:duration=1:offset=8[v]" \
-  -map "[v]" "${enc[@]}" -crf 26 "$OUT/spot-tiger.mp4"; poster spot-tiger
+# a green ridge above the cloud, the sun going down behind firs (a sunrise, played backwards), then the hills at dusk
+film spot-chilmiri 900x720 27  18818:2:5.6:318:green  19243:6.5:5.6:40:ember:rev  5361:1:5.6:60:warm
+# one tall white fall: where it sits in the forest, the column itself, and the pool it lands in
+film spot-tiger    576x720@720x900 27  9919:1:5.4:352:green   20372:3:5.4:360:green       10144:4:5.4:330:fall
+# forested ridges under a line of snow, the high peaks close, and cloud filling the valley at first light
+film spot-deoban   900x720 27  3330:0.5:5.6:190:cool  14016:4:5.6:100:cool        48483:0.5:5.8:190:cool
+# the road through snow-loaded firs, someone walking into the trees, and snow coming down on the branches
+film spot-lokhandi 900x720 29  30416:0.5:5.6:120:snow 3313:1:5.6:150:snow         25106:3:5.6:190:snow
+# a meadow on a ridge among forested hills, horses grazing on it, and one in the flowers
+film spot-budher   900x720 27  10098:1:5.8:190:green  17790:20.5:5.6:70:meadow    38374:8:5.6:75:bloom
+# old conifers in mist, a walk between the trunks, and the sunlit floor of the forest
+film spot-kanasar  900x720 29  47655:1:5.6:190:green  50847:2:5.6:190:green       34196:2:5.6:190:green
 fi
-
-rm -rf "$TMP"
-du -sh "$OUT"; ls "$OUT" | wc -l

@@ -13,8 +13,8 @@ export const PRICING = {
   hotelRoomSleeps: 2,
 };
 
-// Each spot shows a short looping clip (public/media/spot-*.mp4). They are stock footage standing in
-// for the real places until the team films its own camps; see CREDITS.md.
+// Each spot shows a short looping film of three shots (public/media/spot-*.mp4). The shots are stock
+// footage standing in for the real places until the team films its own camps; see CREDITS.md.
 export const SPOTS = [
   {
     id: 'chilmiri',
@@ -25,7 +25,7 @@ export const SPOTS = [
     distance: '4 km from town',
     best: 'All year',
     video: 'spot-chilmiri',
-    alt_text: 'The sun going down behind a line of ridges, with fir trees in silhouette',
+    alt_text: 'A green ridge standing above the cloud, then the sun going down behind fir trees and the hills fading at dusk',
   },
   {
     id: 'tiger',
@@ -36,7 +36,7 @@ export const SPOTS = [
     distance: '20 km by road, then a short walk',
     best: 'September to June',
     video: 'spot-tiger', tall: true,
-    alt_text: 'A waterfall running down dark rock between banks of green',
+    alt_text: 'A tall white waterfall dropping into a pool in thick green forest, seen from across the gorge and then up close',
   },
   {
     id: 'deoban',
@@ -47,7 +47,7 @@ export const SPOTS = [
     distance: '13 km from town, forest permit needed',
     best: 'April to November',
     video: 'spot-deoban',
-    alt_text: 'A line of snow peaks above dark forested ridges, with cloud in the valley',
+    alt_text: 'Dark forested ridges under a line of snow peaks, a high peak close up, and cloud filling the valley at first light',
   },
   {
     id: 'lokhandi',
@@ -58,7 +58,7 @@ export const SPOTS = [
     distance: '18 km from town',
     best: 'January and February for snow',
     video: 'spot-lokhandi',
-    alt_text: 'A road running through snow-covered conifers in falling snow, seen from above',
+    alt_text: 'A road through snow-covered firs seen from above, someone walking into the snowy forest, and snow falling on the branches',
   },
   {
     id: 'budher',
@@ -69,7 +69,7 @@ export const SPOTS = [
     distance: '22 km from town, then a 2.5 km walk',
     best: 'April to June, September to November',
     video: 'spot-budher',
-    alt_text: 'Two horses and a foal grazing on a green meadow below a forested hill',
+    alt_text: 'A bright green meadow on a ridge among forested hills, horses grazing on it, and one horse standing in the flowers',
   },
   {
     id: 'kanasar',
@@ -80,7 +80,7 @@ export const SPOTS = [
     distance: '26 km from town',
     best: 'March to November',
     video: 'spot-kanasar',
-    alt_text: 'Tall conifer trunks with sunlight falling across the forest floor',
+    alt_text: 'Tall old conifers in mist, a slow walk between the trunks, and sunlight on the forest floor',
   },
 ];
 
@@ -168,5 +168,5 @@ export const CREDITS = [
   ['Deodars in mist', 'Asha Pradhan', 'Unsplash'],
   ['Rajma-chawal', 'Paul', 'Unsplash'],
   ['Maggi', 'Kaushal Premlani', 'Unsplash'],
-  ['All video clips, including the six spots', 'Mixkit', 'Mixkit free licence'],
+  ['All video, including the films of the six spots', 'Mixkit', 'Mixkit free licence'],
 ];
