@@ -366,6 +366,33 @@ function initFilms() {
   });
 }
 
+/* ------------------------------------------------------------------ retries */
+// On a patchy connection a picture or clip can fail once. Hide the broken-image mark and ask again.
+function initRetries() {
+  document.addEventListener('error', (e) => {
+    const el = e.target;
+    const isImg = el instanceof HTMLImageElement, isVideo = el instanceof HTMLVideoElement;
+    if (!isImg && !isVideo) return;
+    const n = +(el.dataset.retry || 0);
+    if (n >= 4) return;
+    el.dataset.retry = n + 1;
+    const bust = (u) => `${u.split('?')[0]}?r=${n + 1}`;
+    if (isImg) el.style.visibility = 'hidden';
+    setTimeout(() => {
+      if (isImg) {
+        if (el.getAttribute('srcset')) el.setAttribute('srcset', el.getAttribute('srcset').split(',').map((part) => { const [u, d] = part.trim().split(/\s+/); return `${bust(u)} ${d || ''}`.trim(); }).join(', '));
+        el.setAttribute('src', bust(el.getAttribute('src')));
+      } else if (el.dataset.src) {
+        el.src = bust(el.dataset.src); el.load();
+        if (!reduce) el.play().catch(() => {});
+      }
+    }, 1200 * (n + 1));
+  }, true);
+  document.addEventListener('load', (e) => { if (e.target instanceof HTMLImageElement) e.target.style.visibility = ''; }, true);
+  // the season photos sit behind tabs; have them ready before anyone clicks
+  ScrollTrigger.create({ trigger: '#seasons', start: 'top 250%', once: true, onEnter: () => $$('#season-media img').forEach((img) => { img.loading = 'eager'; }) });
+}
+
 /* ------------------------------------------------------------------ credits */
 function initCredits() {
   const sheet = $('#credits');
@@ -439,6 +466,7 @@ function boot() {
   initFilms();
   initBooking();
   initCredits();
+  initRetries();
   initThemes();
   const tick = initClock();
 

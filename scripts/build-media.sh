@@ -116,10 +116,10 @@ film spot-chilmiri 900x720 27  18818:2:5.6:318:green  19243:6.5:5.6:40:ember:rev
 film spot-tiger    576x720@720x900 27  9919:1:5.4:352:green   20372:3:5.4:360:green       10144:4:5.4:330:fall
 # forested ridges under a line of snow, the high peaks close, and cloud filling the valley at first light
 film spot-deoban   900x720 27  3330:0.5:5.6:190:cool  14016:4:5.6:100:cool        48483:0.5:5.8:190:cool
-# the road through snow-loaded firs, someone walking into the trees, and snow coming down on the branches
-film spot-lokhandi 900x720 29  30416:0.5:5.6:120:snow 3313:1:5.6:150:snow         25106:3:5.6:190:snow
+# a car rounding a bend on a snowy mountain road, a forested mountainside above the cloud, a snow slope with tracks
+film spot-lokhandi 900x720 28  3317:8.3:5.6:190:snow  3364:1:5.6:190:snow         3339:1:5.6:190:snow
 # a meadow on a ridge among forested hills, horses grazing on it, and one in the flowers
 film spot-budher   900x720 27  10098:1:5.8:190:green  17790:20.5:5.6:70:meadow    38374:8:5.6:75:bloom
-# old conifers in mist, a walk between the trunks, and the sunlit floor of the forest
-film spot-kanasar  900x720 29  47655:1:5.6:190:green  50847:2:5.6:190:green       34196:2:5.6:190:green
+# conifers above a valley with ridges beyond, a steep forested mountainside in mist, old trees on a slope
+film spot-kanasar  900x720 28  28816:2:5.6:190:meadow 44616:2:5.6:330:green       50871:0.5:5.6:60:green
 fi

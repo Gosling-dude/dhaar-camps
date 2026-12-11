@@ -29,6 +29,7 @@ npm run preview  # serve the production build
 | `public/media` | Photos and video clips, already graded and compressed |
 | `scripts/build-media.sh` | How the media was made from the source files (ffmpeg and cwebp) |
 | `scripts/shoot.mjs` | Takes screenshots of the running site at chosen scroll positions |
+| `scripts/retry-check.mjs` | Drops one picture request on purpose and checks that the page fetches it again |
 
 ## How the page is put together
 

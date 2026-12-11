@@ -58,7 +58,7 @@ export const SPOTS = [
     distance: '18 km from town',
     best: 'January and February for snow',
     video: 'spot-lokhandi',
-    alt_text: 'A road through snow-covered firs seen from above, someone walking into the snowy forest, and snow falling on the branches',
+    alt_text: 'A car rounding a bend on a snowy mountain road, a forested mountainside above the cloud, and a snow slope with footprints',
   },
   {
     id: 'budher',
@@ -80,7 +80,7 @@ export const SPOTS = [
     distance: '26 km from town',
     best: 'March to November',
     video: 'spot-kanasar',
-    alt_text: 'Tall old conifers in mist, a slow walk between the trunks, and sunlight on the forest floor',
+    alt_text: 'A steep forested mountainside in mist, conifers above a valley with ridges beyond, and old trees standing on a slope',
   },
 ];
 
