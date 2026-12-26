@@ -418,13 +418,18 @@ html.js .ico path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 }
 
 /* ---------- footer: first light on the ridge ---------- */
-.foot { --sky: #0E1A2A; --far: #1C2E49; --mid: #152540; --near: #0A1321; position: relative; padding: clamp(3.5rem, 13vh, 9.5rem) 0 0; background: linear-gradient(180deg, var(--sky) 0%, var(--sky) 30%, #13223A 70%, var(--near) 100%); color: #F1F3F2; }
+.foot { --sky: #0E1A2A; --near: #070D16; position: relative; padding: clamp(3.5rem, 13vh, 9.5rem) 0 0; background: var(--sky); color: #F1F3F2; }
+.foot > * { position: relative; }
+.foot > .foot__view { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.foot.has-view > .foot__view { opacity: 1; }
 /* a ridge cut into the page above, so the footer arrives as a skyline and not a straight line */
-.foot__edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; max-width: none; height: clamp(2.75rem, 8.5vw, 8rem); fill: var(--sky); pointer-events: none; }
+.foot > .foot__edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; max-width: none; height: clamp(2.75rem, 8.5vw, 8rem); fill: var(--sky); pointer-events: none; }
 
 .foot__top { display: grid; gap: 2.75rem 2rem; padding: 0 var(--pad); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .foot__lead { grid-column: 1 / -1; }
 .foot__line { font: 400 var(--step-4)/.98 var(--font-display); letter-spacing: -.03em; text-wrap: balance; max-width: 9em; }
+.foot__line > * { padding-bottom: .16em; margin-bottom: -.16em; }  /* room for the g under the line mask */
+.foot__when { margin-top: 1.1rem; font-size: var(--step-0); line-height: 1.5; color: #B9C4CC; max-width: 27em; font-variant-numeric: tabular-nums; }
 .foot__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(1.5rem, 3.4vh, 2.5rem); }
 .foot__col { display: grid; gap: .55rem; align-content: start; justify-items: start; font-size: var(--step--1); color: #B9C4CC; }
 .foot__h { font: 400 var(--step--1)/1.4 var(--font-text); color: #8696A3; margin-bottom: .35rem; }
@@ -434,20 +439,12 @@ html.js .ico path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .foot__num { font-variant-numeric: tabular-nums; }
 
 /* the scene: far ridges, the name coming up behind the near ridge, one lit tent */
-.foot__scene { position: relative; height: 34vw; margin-top: clamp(2.5rem, 7vh, 5rem); overflow: hidden; }
-.foot__glow { position: absolute; left: 0; right: 0; top: -12%; bottom: 0; background: radial-gradient(ellipse 46% 62% at 64% 62%, rgba(244, 177, 62, .5) 0%, rgba(244, 177, 62, .2) 38%, rgba(244, 177, 62, 0) 74%); }
-.foot__ridges { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-.foot__ridges .far { fill: url(#hazeFar); }
-.foot__ridges .mid { fill: url(#hazeMid); }
-.foot__ridges .near { fill: var(--near); }
-.foot__stars circle { fill: #F1F3F2; opacity: .55; }
-.foot__ridges .tent { fill: var(--near); }
-.foot__ridges .door { fill: var(--lantern); }
-.foot__halo { animation: lamp 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes lamp { 0%, 100% { opacity: .75; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
-.foot__word { position: absolute; left: 0; right: 0; bottom: 3vw; text-align: center; font: 400 43vw/.72 var(--font-display); letter-spacing: -.05em; padding-right: .05em; white-space: nowrap; user-select: none; color: var(--snow); background: linear-gradient(180deg, #F6F7F5 18%, #F7DDA6 62%, #F4B13E 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; will-change: transform; }
+.foot__scene { height: 37vw; margin-top: clamp(2rem, 6vh, 4.5rem); overflow: hidden; }
+/* plain letters for browsers without WebGL; hidden once the view is drawn */
+.foot__word { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font: 400 43vw/.72 var(--font-display); letter-spacing: -.05em; padding-right: .05em; white-space: nowrap; user-select: none; color: #DCE4EC; }
+.has-view .foot__word { visibility: hidden; }
 
-.foot__base { display: grid; gap: 1.5rem 2rem; padding: clamp(1.25rem, 3vw, 2.25rem) var(--pad) 1.75rem; background: var(--near); color: #B9C4CC; font-size: var(--step--1); }
+.foot__base { display: grid; gap: 1.5rem 2rem; padding: clamp(1.25rem, 3vw, 2.25rem) var(--pad) 1.75rem; color: #B9C4CC; font-size: var(--step--1); }
 .foot__gloss { font: 300 var(--step-1)/1.3 var(--font-display); letter-spacing: -.01em; color: #F1F3F2; max-width: 22em; }
 .foot__links { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: baseline; }
 .foot__links .link { color: #F1F3F2; text-decoration: none; font-weight: 400; font-size: var(--step--1); }
@@ -478,7 +475,7 @@ html.js .ico path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 /* ---------- motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   :root { transition: none; }
-  .hero__hint span, .map__pin.is-on .ring, .foot__halo, .credits[open] { animation: none; }
+  .hero__hint span, .map__pin.is-on .ring, .credits[open] { animation: none; }
   html.js [data-reveal] { clip-path: none; }
   html.js [data-reveal] > img, html.js [data-reveal] > video { transform: none; }
   html.js .ico path { stroke-dashoffset: 0; }

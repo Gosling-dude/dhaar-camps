@@ -159,7 +159,7 @@ export const FAQS = [
 
 // Shown in the footer. Stock photos stand in until the team has photographs of its own camps.
 export const CREDITS = [
-  ['Himalayan range in autumn', 'Ashish Gupta', 'Wikimedia Commons, CC BY 2.0'],
+  ['Himalayan range in autumn, and relit for dawn in the footer', 'Ashish Gupta', 'Wikimedia Commons, CC BY 2.0'],
   ['Tents on a ridge', 'Jimmy Liu', 'Unsplash'],
   ['View from inside a tent', 'Marcus Lenk', 'Unsplash'],
   ['Tent under the Milky Way', 'Raghav Yadav', 'Unsplash'],

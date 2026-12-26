@@ -6,7 +6,7 @@ Every picture was resized and colour-graded for the site (see `scripts/build-med
 
 | On the site | Photographer | Source and licence |
 | --- | --- | --- |
-| Autumn (Himalayan range from the Moila road) | Ashish Gupta | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Moila_Tibba_DSC_8474-2_(33173958161).jpg), CC BY 2.0 |
+| Autumn, and the footer (Himalayan range from the Moila road). In the footer it is cropped and relit for dawn in the browser | Ashish Gupta | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Moila_Tibba_DSC_8474-2_(33173958161).jpg), CC BY 2.0 |
 
 The first version of the site showed a real photograph of each of the six spots. Those were replaced by video clips and are no longer shipped. If you want them back, they were: Tiger Falls by Sidharth Maithani and forest in mist at Chakrata by Devang Saklani (both Unsplash), and on Wikimedia Commons the Moila Top meadow by Daniel Romanson (CC0), Deoban rest house by Puneetcps (CC BY-SA 4.0), snow near Lokhandi by RishabhSanta (CC BY-SA 4.0) and Chilmiri sunset point by Ashish Gupta (CC BY 2.0).
 

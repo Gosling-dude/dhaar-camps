@@ -6,6 +6,8 @@ import { BRAND, PRICING, SPOTS, SEASONS, STEPS, KIT, MEALS, FAQS, CREDITS } from
 import { createAmbient } from './ambient.js';
 import { createMap } from './map.js';
 import { createDoor } from './door.js';
+import { createRange } from './range.js';
+import { nextMorning } from './sun.js';
 import { icon } from './icons.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -30,6 +32,7 @@ function picture(name, alt, sizes, pos) {
 
 let lenis = null;
 let ambient = null;
+let view = null;
 let seasonAmbient = SEASONS[0].ambient;
 
 function scrollToTarget(target) {
@@ -348,13 +351,26 @@ function initReveals() {
   ['#kit', '#meals'].forEach((sel) => {
     gsap.to(`${sel} .ico path`, { strokeDashoffset: 0, duration: 1.3, stagger: 0.045, ease: 'power2.inOut', scrollTrigger: { trigger: sel, start: 'top 82%', once: true } });
   });
+}
 
-  // the name comes up behind the near ridge as the last of the page scrolls in
-  gsap.timeline({ scrollTrigger: { trigger: '.foot__scene', start: 'top bottom', endTrigger: '.foot', end: 'bottom bottom', scrub: 0.6 } })
-    .fromTo('.foot__word', { yPercent: 26 }, { yPercent: 0, ease: 'none' }, 0)
-    .fromTo('.foot__glow', { opacity: 0.35, yPercent: 14 }, { opacity: 1, yPercent: 0, ease: 'none' }, 0)
-    .fromTo('.foot__ridges--far .far', { yPercent: 7 }, { yPercent: 0, ease: 'none' }, 0)
-    .fromTo('.foot__ridges--far .mid', { yPercent: 3.5 }, { yPercent: 0, ease: 'none' }, 0);
+/* ------------------------------------------------------------------- footer */
+function initFooter() {
+  const { when, light, sun } = nextMorning(BRAND.town);
+  $('#first-light').textContent = `${when} in Chakrata that is ${light}, with the sun up at ${sun}.`;
+
+  // the view is heavy, so it is only made when the end of the page is near
+  const foot = $('.foot');
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    createRange({ canvas: $('.foot__view'), foot, scene: $('.foot__scene'), media, still: reduce }).then((v) => {
+      if (!v) return;
+      view = v;
+      foot.classList.add('has-view');
+      // the light comes up on the peaks as the last of the page scrolls in
+      if (!reduce) ScrollTrigger.create({ trigger: '.foot', start: 'top 60%', end: 'bottom bottom', scrub: true, onUpdate: (s) => v.setDawn(s.progress), onRefresh: (s) => v.setDawn(s.progress) });
+    }).catch((err) => console.warn('Footer view not drawn:', err));
+  }, { rootMargin: '150% 0px' }).observe(foot);
 }
 
 function initFilms() {
@@ -464,6 +480,7 @@ function boot() {
   initMedia();
   initReveals();
   initFilms();
+  initFooter();
   initBooking();
   initCredits();
   initRetries();
@@ -474,6 +491,7 @@ function boot() {
   const onScroll = () => {
     const y = window.scrollY;
     if (ambient) { ambient.push((y - lastY)); ambient.shift(y - lastY); }
+    if (view) view.push(y - lastY);
     lastY = y;
     tick();
     updateNav();

@@ -331,12 +331,14 @@
   </main>
 
   <!-- The last of the night. The clock stops a few minutes short of sunrise. -->
-  <footer class="foot" data-theme="dawn" data-ambient="snow">
-    <svg class="foot__edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 121V62l206-50 136 42 112-22 128 44L742 22l148 50 86-22 92 38L1226 14l96 24 118 36v47z"/></svg>
+  <footer class="foot" data-theme="dawn">
+    <canvas class="foot__view" aria-hidden="true"></canvas>
+    <svg class="foot__edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 121V64.0L5.3 63.1L10.6 63.1L16.5 61.7L21.8 58.3L27.6 56.9L32.9 54.4L38.8 53.0L44.1 53.0L50.0 52.9L55.3 52.1L60.6 52.1L66.5 57.3L71.8 56.0L77.6 53.7L82.9 48.3L88.8 48.7L94.1 46.3L100.0 40.8L105.3 37.3L111.2 34.7L116.5 31.9L121.8 31.1L127.6 30.1L132.9 30.0L138.8 29.2L144.1 30.8L150.0 32.3L155.3 33.8L161.2 34.3L166.5 34.3L172.4 34.3L177.6 35.0L182.9 36.0L188.8 36.0L194.1 35.3L200.0 35.2L205.3 36.0L211.2 36.0L216.5 35.5L222.4 32.4L227.6 29.1L232.9 28.4L238.8 28.4L244.1 27.5L250.0 26.8L255.3 28.5L261.2 31.5L266.5 34.8L272.4 36.7L277.6 37.4L283.5 39.3L288.8 41.0L294.1 43.8L300.0 46.0L305.3 49.3L311.2 50.4L316.5 49.0L322.4 45.8L327.6 45.3L333.5 44.8L338.8 44.6L344.7 49.3L350.0 47.7L355.3 44.0L361.2 37.1L366.5 33.6L372.4 27.2L377.6 23.2L383.5 19.1L388.8 16.5L394.7 18.2L400.0 19.9L405.3 19.9L411.2 21.3L416.5 21.6L422.4 19.9L427.6 19.9L433.5 21.5L438.8 25.2L444.7 28.4L450.0 28.9L455.9 27.6L461.2 27.6L466.5 27.7L472.4 31.2L477.6 32.6L483.5 32.6L488.8 34.5L494.7 36.6L500.0 37.0L505.9 38.2L511.2 40.7L517.1 43.3L522.4 45.8L527.6 47.2L533.5 47.7L538.8 47.0L544.7 47.9L550.0 48.7L555.9 47.9L561.2 46.2L567.1 43.9L572.4 38.7L577.6 37.7L583.5 38.2L588.8 37.8L594.7 38.4L600.0 38.6L605.9 39.4L611.2 41.1L617.1 41.1L622.4 41.1L628.2 41.1L633.5 41.1L638.8 41.1L644.7 39.7L650.0 40.7L655.9 40.3L661.2 39.4L667.1 38.7L672.4 36.7L678.2 35.7L683.5 32.7L689.4 32.6L694.7 33.3L700.0 36.2L705.9 40.3L711.2 43.3L717.1 44.0L722.4 49.4L728.2 51.3L733.5 51.6L739.4 52.1L744.7 49.6L750.0 49.4L755.9 48.7L761.2 47.6L767.1 45.0L772.4 44.5L778.2 44.5L783.5 45.7L789.4 49.3L794.7 50.4L800.6 51.1L805.9 53.3L811.2 56.8L817.1 65.2L822.4 71.4L828.2 70.1L833.5 69.9L839.4 69.1L844.7 70.2L850.6 71.5L855.9 72.3L861.8 75.9L867.1 78.9L872.4 80.7L878.2 78.5L883.5 79.2L889.4 79.2L894.7 79.2L900.6 79.4L905.9 83.4L911.8 84.2L917.1 87.6L922.4 90.3L928.2 101.3L933.5 102.0L939.4 101.0L944.7 98.7L950.6 96.1L955.9 92.6L961.8 90.3L967.1 89.4L972.9 90.2L978.2 90.5L983.5 91.2L989.4 92.0L994.7 94.4L1000.6 95.3L1005.9 95.6L1011.8 95.3L1017.1 95.3L1022.9 94.2L1028.2 92.0L1034.1 88.3L1039.4 85.9L1044.7 82.9L1050.6 80.9L1055.9 79.7L1061.8 75.4L1067.1 72.9L1072.9 73.0L1078.2 71.3L1084.1 66.5L1089.4 65.0L1094.7 64.0L1100.6 64.9L1105.9 66.0L1111.8 70.1L1117.1 74.7L1122.9 75.8L1128.2 75.8L1134.1 80.8L1139.4 87.4L1145.3 85.9L1150.6 84.3L1155.9 84.0L1161.8 80.1L1167.1 78.5L1172.9 77.3L1178.2 76.1L1184.1 74.3L1189.4 72.3L1195.3 66.6L1200.6 61.3L1206.5 54.7L1211.8 48.0L1217.1 41.3L1222.9 36.7L1228.2 33.6L1234.1 32.8L1239.4 36.1L1245.3 39.8L1250.6 41.1L1256.5 39.4L1261.8 38.0L1267.1 37.7L1272.9 37.0L1278.2 36.0L1284.1 36.0L1289.4 35.2L1295.3 38.0L1300.6 41.6L1306.5 44.5L1311.8 52.8L1317.6 52.1L1322.9 52.1L1328.2 53.0L1334.1 50.6L1339.4 52.3L1345.3 51.4L1350.6 47.4L1356.5 47.8L1361.8 43.8L1367.6 39.4L1372.9 39.5L1378.8 41.9L1384.1 42.7L1389.4 43.3L1395.3 40.5L1400.6 38.3L1406.5 36.0L1411.8 32.1L1417.6 29.5L1422.9 23.3L1428.8 20.1L1434.1 15.1L1440.0 14.0V121z"/></svg>
 
     <div class="foot__top">
       <div class="foot__lead">
         <p class="foot__line" data-split>See you at first light.</p>
+        <p class="foot__when" id="first-light"></p>
         <div class="foot__cta">
           <a class="btn btn--solid btn--lg" href="#book">Check dates</a>
           <a class="btn btn--ghost btn--lg" href="#spots">See the spots</a>
@@ -357,26 +359,8 @@
       </div>
     </div>
 
-    <div class="foot__scene" aria-hidden="true">
-      <div class="foot__glow"></div>
-      <svg class="foot__ridges foot__ridges--far" viewBox="0 0 1440 490" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="hazeFar" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#1C2E49"/><stop offset=".8" stop-color="#263C5C"/></linearGradient>
-          <linearGradient id="hazeMid" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#152540"/><stop offset=".9" stop-color="#1D3150"/></linearGradient>
-        </defs>
-        <g class="foot__stars"><circle cx="96" cy="58" r="1.4"/><circle cx="212" cy="124" r="1"/><circle cx="338" cy="40" r="1.2"/><circle cx="455" cy="96" r=".9"/><circle cx="548" cy="30" r="1.3"/><circle cx="690" cy="74" r="1"/><circle cx="1085" cy="52" r="1.1"/><circle cx="1228" cy="108" r="1.3"/><circle cx="1362" cy="44" r="1"/><circle cx="150" cy="182" r=".9"/><circle cx="1310" cy="166" r=".9"/></g>
-        <path class="far" d="M0 250 160 196l140 36 170-62 130 52 160-34 140 48 160-56 150 46 130-28 100 32v266H0z"/>
-        <path class="mid" d="M0 330l130-44 110 26 140-62 120 50 110-30 150 50 120-58 140 44 140-30 140 42 140-38v210H0z"/>
-      </svg>
-      <p class="foot__word">dhaar</p>
-      <svg class="foot__ridges foot__ridges--near" viewBox="0 0 1440 490" preserveAspectRatio="none">
-        <defs><radialGradient id="tentGlow"><stop offset="0" stop-color="#F4B13E" stop-opacity=".55"/><stop offset="1" stop-color="#F4B13E" stop-opacity="0"/></radialGradient></defs>
-        <circle class="foot__halo" cx="1250" cy="372" r="46" fill="url(#tentGlow)"/>
-        <path class="near" d="M0 402l90-18 80 14 130-32 110 26 110-16 120 28 140-32 120 24 110-16 120 30 120-32 90 14 100-22v120H0z"/>
-        <path class="tent" d="M1233 379.500l17-23 17 23z"/>
-        <path class="door" d="M1245.500 379.500l4.500-13.500 4.500 13.500z"/>
-      </svg>
-    </div>
+    <!-- src/range.js draws the view here: the real range from the Moila road, with the name standing in it -->
+    <div class="foot__scene" aria-hidden="true"><p class="foot__word">dhaar</p></div>
 
     <div class="foot__base">
       <p class="foot__gloss"><span lang="hi">धार</span> is the Pahadi word for a ridge. We pitch tents on them, around <span lang="hi">चकराता</span>.</p>
