@@ -1,6 +1,6 @@
 # Dhaar: camps on the ridge
 
-A front-end preview for a tent-camping service around Chakrata, Uttarakhand. Tents, bedding and food are pitched for the guest at scouted viewpoints, for a fraction of a resort room.
+The website of a tent-camping service around Chakrata, Uttarakhand. Tents, bedding and food are pitched for the guest at scouted viewpoints, for a fraction of a resort room.
 
 This is a static site. There is no backend, no payments and the booking form does not send anything yet.
 
@@ -53,7 +53,7 @@ These are placeholders or assumptions, and need the team's decision:
 
 - **Prices.** ₹349 a person a night, ₹150 more with meals. Set in `PRICING` in `src/data.js`.
 - **What is included.** The kit list, the toilet tent, the camp host and the meals are a reasonable guess at the offer, not a confirmed one.
-- **Photos and clips.** Almost everything you see is stock. The camp photographs are from other places, and so are the films in "Pick your view" (three stock shots for each spot): none of them was filmed at the spot it sits beside. They set the mood for this preview and should be replaced with the team's own pictures and footage of each place before launch. The one real picture of the area is the Himalayan range in the autumn panel.
+- **Photos and clips.** Almost everything you see is stock. The camp photographs are from other places, and so are the films in "Pick your view" (three stock shots for each spot): none of them was filmed at the spot it sits beside. They set the mood and should be replaced with the team's own pictures and footage of each place before launch. The one real picture of the area is the Himalayan range in the autumn panel.
 - **Permissions.** The copy says camps are set up only where camping is permitted and that forest permits are arranged. That has to be true before launch. See "Rules worth knowing" below.
 - **Contact details.** There is no phone number, WhatsApp link or Instagram handle yet.
 

@@ -432,7 +432,6 @@ html.js .ico path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .foot__col a:hover { background-size: 100% 1px; }
 .foot__col p { line-height: 1.5; }
 .foot__num { font-variant-numeric: tabular-nums; }
-.foot__soon { color: #8696A3; max-width: 16em; }
 
 /* the scene: far ridges, the name coming up behind the near ridge, one lit tent */
 .foot__scene { position: relative; height: 34vw; margin-top: clamp(2.5rem, 7vh, 5rem); overflow: hidden; }
@@ -452,7 +451,6 @@ html.js .ico path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .foot__gloss { font: 300 var(--step-1)/1.3 var(--font-display); letter-spacing: -.01em; color: #F1F3F2; max-width: 22em; }
 .foot__links { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: baseline; }
 .foot__links .link { color: #F1F3F2; text-decoration: none; font-weight: 400; font-size: var(--step--1); }
-.foot__fine { color: #8696A3; }
 
 @media (min-width: 900px) {
   .foot__top { grid-template-columns: minmax(0, 7fr) minmax(0, 2.4fr) minmax(0, 3fr); align-items: start; }
@@ -460,7 +458,6 @@ html.js .ico path { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .foot__lead { grid-column: auto; }
   .foot__base { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
   .foot__links { justify-content: flex-end; }
-  .foot__fine { grid-column: 1 / -1; padding-top: 1.25rem; border-top: 1px solid rgba(241, 243, 242, .14); }
 }
 
 /* credits open in a sheet, so the footer keeps its shape */

@@ -439,7 +439,7 @@ function initBooking() {
     e.preventDefault();
     const missing = $$('input[required]', form).find((i) => !i.value.trim());
     if (missing) { status.textContent = `Add ${missing.labels[0].textContent.toLowerCase()} to request these dates.`; missing.focus(); return; }
-    status.textContent = 'Request noted. This is a preview of the site, so nothing has been sent yet.';
+    status.textContent = 'Online requests are not open yet, so this has not been sent.';
   });
 }
 
